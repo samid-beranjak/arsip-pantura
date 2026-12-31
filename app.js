@@ -1,4 +1,55 @@
 /* Arsip Pantura — Logika Interaktif (Vanilla JS, ringan, tanpa framework) */
+// === KONEKSI GOOGLE SHEETS ARSIP PANTURA ===
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSvfkqeUzyL2tSz81YLjzczOV8ZK_ANOR4N61-U0_BaK6-jaHg_40w19eDQo4e7gvBpT2xR2veFxTYy/pub?gid=0&single=true&output=csv";
+
+async function loadArsipFromSheet() {
+  try {
+    const res = await fetch(SHEET_CSV_URL);
+    if (!res.ok) throw new Error("Gagal mengambil CSV");
+    const csvText = await res.text();
+    const rows = parseCSV(csvText);
+
+    // Hanya ambil baris yang punya nama & status 'aktif' (atau dikosongkan)
+    return rows.filter(item => item.nama && (!item.status || item.status.toLowerCase() === "aktif"));
+  } catch (err) {
+    console.warn("Gagal memuat Google Sheets, menggunakan data lokal:", err);
+    return null;
+  }
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  if (lines.length < 2) return [];
+  const headers = splitCSVLine(lines[0]).map(h => h.trim().toLowerCase());
+  return lines.slice(1).map(line => {
+    const values = splitCSVLine(line);
+    const obj = {};
+    headers.forEach((h, i) => {
+      obj[h] = values[i] ? values[i].trim() : "";
+    });
+    return obj;
+  });
+}
+
+function splitCSVLine(line) {
+  const result = [];
+  let current = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === "," && !inQuotes) {
+      result.push(current);
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current);
+  return result;
+}
+
 
 (function () {
   "use strict";
