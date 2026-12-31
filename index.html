@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsip Pantura — Repositori Musisi &amp; Seni Batang hingga Brebes</title>
+  <meta name="description" content="Arsip kreatif daerah Pantura Barat: direktori musisi, seniman, kolektif, ruang kreatif, label, seri gigs, dan dokumentasi di Batang, Pekalongan, Pemalang, Tegal, dan Brebes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F7F6F2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23B84A2D'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brand-home" aria-label="Arsip Pantura, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Arsip Pantura</span>
+        <span class="brand-tag">BTG·PKL·PML·TGL·BRB</span>
+      </button>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <div class="nav-list">
+          <button type="button" class="nav-btn" id="nav-arsip" aria-current="page" data-view="arsip">Arsip</button>
+          <button type="button" class="nav-btn" id="nav-linimasa" data-view="linimasa">Linimasa</button>
+          <button type="button" class="nav-btn" id="nav-alat" data-view="alat">Kontribusi &amp; Alat</button>
+          <button type="button" class="nav-btn" id="nav-tentang" data-view="tentang">Tentang</button>
+        </div>
+      </nav>
+
+      <div class="header-action">
+        <button type="button" class="btn-subtle btn-compact" id="quick-submit-btn">+ Kirim Profil</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== VIEW: ARSIP (BERANDA) ==================== -->
+    <section id="view-arsip" class="view-section">
+      <!-- Minimalist Editorial Hero -->
+      <div class="hero">
+        <div class="container">
+          <div class="hero-top">
+            <p class="hero-eyebrow mono">Jalur Kreatif Utara · Jawa Tengah</p>
+            <p class="hero-stats mono" id="hero-total-stats">20 Entri · 5 Kota · 8 Kategori</p>
+          </div>
+          <h1 class="hero-title" tabindex="-1">
+            Repositori <em class="serif-italic">musisi &amp; seni</em><br class="hero-br"> pesisir utara Jawa.
+          </h1>
+          <p class="hero-subtitle">
+            Arsip independen yang mendokumentasikan ekosistem kreatif Batang, Pekalongan, Pemalang, Tegal, dan Brebes — dari ruang latihan, rilisan fisik, hingga pameran dan suara warga.
+          </p>
+
+          <!-- Signature Coastal Corridor Selector (Brebes -> Batang) -->
+          <div class="corridor-bar" role="group" aria-label="Pilih wilayah Pantura Barat">
+            <div class="corridor-line" aria-hidden="true"></div>
+            <div class="corridor-nodes" id="corridor-nodes">
+              <!-- Populated dynamically with live counts -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimalist Featured Spotlight -->
+      <div class="spotlight-section">
+        <div class="container">
+          <div class="spotlight" aria-roledescription="carousel" aria-label="Sorotan arsip pilihan">
+            <div class="spotlight-media" id="spotlight-media"></div>
+            <div class="spotlight-body">
+              <div class="spotlight-meta">
+                <span class="spotlight-kind mono" id="spotlight-kind">Rilisan Terbaru</span>
+                <span class="spotlight-date mono" id="spotlight-date">2026</span>
+              </div>
+              <h2 class="spotlight-title" id="spotlight-title">—</h2>
+              <p class="spotlight-desc" id="spotlight-desc">—</p>
+              <div class="spotlight-footer">
+                <div class="spotlight-actions">
+                  <button type="button" class="btn-primary btn-compact" id="spotlight-open-btn">Buka Profil ↗</button>
+                  <button type="button" class="btn-ghost btn-compact" id="spotlight-credit-btn"></button>
+                </div>
+                <div class="spotlight-controls">
+                  <button type="button" class="icon-btn" id="spotlight-prev" aria-label="Sorotan sebelumnya">←</button>
+                  <span class="mono spotlight-counter" id="spotlight-counter">01 / 04</span>
+                  <button type="button" class="icon-btn" id="spotlight-next" aria-label="Sorotan berikutnya">→</button>
+                  <button type="button" class="icon-btn" id="spotlight-toggle" aria-label="Jeda putaran otomatis" aria-pressed="false">❚❚</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Directory Workspace -->
+      <div class="directory-section">
+        <div class="container">
+          <div class="filter-bar" role="search" aria-label="Cari dan saring direktori arsip">
+            <div class="search-field">
+              <label for="search-input" class="visually-hidden">Cari nama, genre, atau kota</label>
+              <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input type="search" id="search-input" placeholder="Cari musisi, seniman, ruang, genre, atau kota..." autocomplete="off">
+            </div>
+
+            <div class="filter-controls">
+              <div class="select-wrap">
+                <label for="filter-type" class="visually-hidden">Kategori</label>
+                <select id="filter-type">
+                  <option value="all">Semua Kategori</option>
+                </select>
+              </div>
+              <div class="select-wrap">
+                <label for="filter-genre" class="visually-hidden">Disiplin atau Genre</label>
+                <select id="filter-genre">
+                  <option value="all">Semua Genre / Medium</option>
+                </select>
+              </div>
+              <div class="select-wrap">
+                <label for="filter-city" class="visually-hidden">Kota atau Kabupaten</label>
+                <select id="filter-city">
+                  <option value="all">Semua Wilayah</option>
+                </select>
+              </div>
+              <button type="button" class="btn-ghost btn-compact" id="reset-filters-btn" hidden>Reset</button>
+            </div>
+          </div>
+
+          <div class="results-toolbar">
+            <p class="results-count mono" id="results-count" aria-live="polite">Menampilkan 20 dari 20 entri</p>
+            <div class="view-toggle" role="group" aria-label="Mode tampilan">
+              <button type="button" class="toggle-btn" id="mode-grid" aria-pressed="true" data-mode="grid">
+                <span aria-hidden="true">⊞</span> Galeri
+              </button>
+              <button type="button" class="toggle-btn" id="mode-index" aria-pressed="false" data-mode="index">
+                <span aria-hidden="true">☰</span> Indeks
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Category Pills -->
+          <div class="type-strip scroller" id="type-strip" role="group" aria-label="Filter cepat kategori"></div>
+
+          <!-- Directory Container -->
+          <div id="directory-container" class="archive-grid"></div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title serif-italic">Belum ada arsip yang cocok.</p>
+            <p class="empty-desc">Coba ubah kata kunci pencarian atau setel ulang filter wilayah dan kategori.</p>
+            <button type="button" class="btn-subtle" id="empty-reset-btn">Tampilkan Semua Arsip</button>
+          </div>
+
+          <p class="sample-disclaimer">
+            Catatan kurasi: Sebagian besar profil awal merupakan <strong>data ilustratif</strong> untuk mempresentasikan struktur arsip kreatif Pantura (Batang–Brebes). Punya karya, band, atau ruang aktif? <button type="button" class="link-inline" id="disclaimer-submit-btn">Daftarkan ke repositori →</button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: LINIMASA ==================== -->
+    <section id="view-linimasa" class="view-section" hidden>
+      <div class="container view-pad">
+        <div class="page-head">
+          <p class="hero-eyebrow mono">Kronologi Lintas Kota</p>
+          <h2 class="page-title">Linimasa <em class="serif-italic">perjalanan</em> kreatif Pantura</h2>
+          <p class="page-subtitle">Jejak rilisan, pameran, berdirinya ruang alternatif, dan panggung independen di jalur Batang, Pekalongan, Pemalang, Tegal, serta Brebes.</p>
+        </div>
+
+        <div class="timeline-controls">
+          <div class="select-wrap">
+            <label for="tl-city-filter" class="visually-hidden">Filter wilayah linimasa</label>
+            <select id="tl-city-filter">
+              <option value="all">Semua Wilayah</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="tl-cat-filter" class="visually-hidden">Filter jenis peristiwa</label>
+            <select id="tl-cat-filter">
+              <option value="all">Semua Peristiwa</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="tl-order-filter" class="visually-hidden">Urutan waktu</label>
+            <select id="tl-order-filter">
+              <option value="desc">Terbaru dulu</option>
+              <option value="asc">Terlama dulu</option>
+            </select>
+          </div>
+          <span class="mono results-count" id="tl-count"></span>
+        </div>
+
+        <ol class="global-timeline" id="global-timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: KONTRIBUSI & ALAT ==================== -->
+    <section id="view-alat" class="view-section" hidden>
+      <div class="container view-pad">
+        <div class="page-head">
+          <p class="hero-eyebrow mono">Untuk Musisi, Seniman &amp; Penggerak</p>
+          <h2 class="page-title">Kontribusi &amp; <em class="serif-italic">alat</em> arsip</h2>
+          <p class="page-subtitle">Daftarkan entitas kreatif baru, susun Electronic Press Kit (EPK), buat draf siaran pers siap kirim, atau ajukan koreksi dan distribusi rilisan.</p>
+        </div>
+
+        <div class="tool-tabs scroller" role="tablist" aria-label="Pilih alat komunitas">
+          <button type="button" class="tool-tab" role="tab" id="tab-daftar" aria-selected="true" data-tool="daftar">Daftarkan Profil</button>
+          <button type="button" class="tool-tab" role="tab" id="tab-epk" aria-selected="false" data-tool="epk">Pembuat Press Kit</button>
+          <button type="button" class="tool-tab" role="tab" id="tab-pers" aria-selected="false" data-tool="pers">Draf Siaran Pers</button>
+          <button type="button" class="tool-tab" role="tab" id="tab-rilis" aria-selected="false" data-tool="rilis">Ajukan Rilis &amp; Koreksi</button>
+        </div>
+
+        <!-- Tool 1: Daftar Profil -->
+        <div class="tool-panel" id="panel-daftar" role="tabpanel" aria-labelledby="tab-daftar">
+          <form id="form-daftar" class="editorial-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="d-name">Nama Band / Seniman / Ruang <span class="req">*</span></label>
+                <input id="d-name" name="name" type="text" required placeholder="Contoh: Ombak Senja, Kolektif Pesisir">
+              </div>
+              <div class="field">
+                <label for="d-email">Email Kontak (Privat) <span class="req">*</span></label>
+                <input id="d-email" name="email" type="email" required autocomplete="email" placeholder="nama@domain.com">
+              </div>
+              <div class="field">
+                <label for="d-type">Kategori Ekosistem <span class="req">*</span></label>
+                <select id="d-type" name="type" required></select>
+              </div>
+              <div class="field">
+                <label for="d-city">Wilayah Pantura <span class="req">*</span></label>
+                <select id="d-city" name="city" required></select>
+              </div>
+              <div class="field">
+                <label for="d-genre">Genre / Medium Utama <span class="req">*</span></label>
+                <input id="d-genre" name="genre" type="text" required placeholder="Contoh: Indie folk, Seni grafis, Musik eksperimental">
+              </div>
+              <div class="field">
+                <label for="d-since">Tahun Aktif / Berdiri</label>
+                <input id="d-since" name="since" type="number" min="1950" max="2027" placeholder="2022">
+              </div>
+              <div class="field field-full">
+                <label for="d-bio">Biografi Singkat / Deskripsi Karya <span class="req">*</span></label>
+                <textarea id="d-bio" name="bio" rows="3" required placeholder="Ceritakan latar belakang, karakter karya, dan jejak singkat di Pantura..."></textarea>
+              </div>
+              <div class="field">
+                <label for="d-social">Tautan Sosial / Portofolio</label>
+                <input id="d-social" name="social" type="url" placeholder="https://instagram.com/...">
+              </div>
+              <div class="field">
+                <label for="d-drive">Tautan Folder Aset (Drive / Cloud)</label>
+                <span class="field-hint" id="d-drive-hint">Foto resolusi tinggi, logo, atau katalog karya (akses publik).</span>
+                <input id="d-drive" name="drive" type="url" aria-describedby="d-drive-hint" placeholder="https://drive.google.com/...">
+              </div>
+              <div class="field field-full">
+                <label for="d-credit">Kredit Fotografer / Dokumentator</label>
+                <input id="d-credit" name="credit" type="text" placeholder="Nama atau @akun fotografer">
+              </div>
+              <div class="field field-full">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="d-consent" required>
+                  <span>Saya menyatakan materi yang dikirim memiliki izin publikasi dan dapat dicatat sebagai bagian dari arsip lokal di perangkat ini.</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Simpan ke Arsip Lokal</button>
+              <span class="field-hint">Tersimpan langsung di peramban (localStorage) sebagai entri draf yang bisa langsung dicari.</span>
+            </div>
+            <p class="form-feedback" id="daftar-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- Tool 2: Press Kit Builder (EPK) -->
+        <div class="tool-panel" id="panel-epk" role="tabpanel" aria-labelledby="tab-epk" hidden>
+          <div class="split-tool">
+            <form id="form-epk" class="editorial-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="epk-name">Nama Proyek / Band <span class="req">*</span></label>
+                  <input id="epk-name" type="text" placeholder="Misal: Kwartet Utara">
+                </div>
+                <div class="field">
+                  <label for="epk-city">Kota Asal</label>
+                  <select id="epk-city"></select>
+                </div>
+                <div class="field">
+                  <label for="epk-year">Tahun Terbentuk</label>
+                  <input id="epk-year" type="text" placeholder="2021">
+                </div>
+                <div class="field">
+                  <label for="epk-genre">Genre / Karakter</label>
+                  <input id="epk-genre" type="text" placeholder="Dream pop, rock alternatif">
+                </div>
+                <div class="field field-full">
+                  <label for="epk-members">Personel &amp; Instrumen</label>
+                  <textarea id="epk-members" rows="2" placeholder="Nama (vokal, gitar), Nama (bass), Nama (drum)"></textarea>
+                </div>
+                <div class="field field-full">
+                  <label for="epk-story">Kisah Awal &amp; Pengaruh</label>
+                  <textarea id="epk-story" rows="3" placeholder="Bagaimana proyek ini bermula dan apa referensi utama kalian?"></textarea>
+                </div>
+                <div class="field field-full">
+                  <label for="epk-works">Diskografi / Panggung Pilihan</label>
+                  <textarea id="epk-works" rows="2" placeholder="EP Kemarau Pesisir (2024), Gigs Ruang Timur Tegal (2025)"></textarea>
+                </div>
+                <div class="field">
+                  <label for="epk-stats">Statistik / Capaian (Opsional)</label>
+                  <input id="epk-stats" type="text" placeholder="Misal: 12K pemutaran Spotify, 2 tur Jawa">
+                </div>
+                <div class="field">
+                  <label for="epk-contact">Kontak Manajemen / Booking</label>
+                  <input id="epk-contact" type="text" placeholder="Email atau WhatsApp">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Perbarui Pratinjau EPK</button>
+              </div>
+            </form>
+
+            <aside class="output-panel" aria-label="Pratinjau dokumen Press Kit">
+              <div class="output-head">
+                <span class="mono">PRATINJAU EPK (.MD)</span>
+                <div class="output-btns">
+                  <button type="button" class="btn-subtle btn-compact" id="epk-copy-btn">Salin</button>
+                  <button type="button" class="btn-subtle btn-compact" id="epk-download-btn">Unduh</button>
+                </div>
+              </div>
+              <pre class="output-pre" id="epk-output"></pre>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Tool 3: Siaran Pers Generator -->
+        <div class="tool-panel" id="panel-pers" role="tabpanel" aria-labelledby="tab-pers" hidden>
+          <div class="split-tool">
+            <form id="form-pers" class="editorial-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="pr-artist">Nama Musisi / Seniman</label>
+                  <input id="pr-artist" type="text" placeholder="Misal: Gelombang Rob">
+                </div>
+                <div class="field">
+                  <label for="pr-city">Kota</label>
+                  <select id="pr-city"></select>
+                </div>
+                <div class="field">
+                  <label for="pr-title">Judul Rilisan / Pameran</label>
+                  <input id="pr-title" type="text" placeholder="Misal: Surat dari Dermaga">
+                </div>
+                <div class="field">
+                  <label for="pr-format">Format</label>
+                  <select id="pr-format">
+                    <option value="Single">Single</option>
+                    <option value="EP">EP (Album Mini)</option>
+                    <option value="Album">Album Penuh</option>
+                    <option value="Video Musik">Video Musik</option>
+                    <option value="Pameran Seni">Pameran Seni</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pr-date">Tanggal Rilis / Pembukaan</label>
+                  <input id="pr-date" type="date">
+                </div>
+                <div class="field">
+                  <label for="pr-credits">Kredit Produksi</label>
+                  <input id="pr-credits" type="text" placeholder="Produser, mixing, artwork, fotografer">
+                </div>
+                <div class="field field-full">
+                  <label for="pr-theme">Ide Utama &amp; Cerita di Balik Karya</label>
+                  <textarea id="pr-theme" rows="3" placeholder="Apa yang memicu lahirnya karya ini dan pesan utamanya?"></textarea>
+                </div>
+                <div class="field field-full">
+                  <label for="pr-quote">Kutipan dari Personel / Seniman</label>
+                  <textarea id="pr-quote" rows="2" placeholder="Satu kalimat jujur untuk dikutip media..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="pr-link">Tautan Dengar / Lihat</label>
+                  <input id="pr-link" type="url" placeholder="https://open.spotify.com/...">
+                </div>
+                <div class="field">
+                  <label for="pr-contact">Kontak Media</label>
+                  <input id="pr-contact" type="text" placeholder="Nama · email / WA">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Susun Draf Siaran Pers</button>
+              </div>
+            </form>
+
+            <aside class="output-panel" aria-label="Pratinjau draf siaran pers">
+              <div class="output-head">
+                <span class="mono">DRAF SIARAN PERS</span>
+                <div class="output-btns">
+                  <button type="button" class="btn-subtle btn-compact" id="pers-copy-btn">Salin</button>
+                </div>
+              </div>
+              <pre class="output-pre" id="pers-output"></pre>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Tool 4: Ajukan Rilis & Koreksi -->
+        <div class="tool-panel" id="panel-rilis" role="tabpanel" aria-labelledby="tab-rilis" hidden>
+          <form id="form-rilis" class="editorial-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="r-kind">Jenis Permintaan <span class="req">*</span></label>
+                <select id="r-kind">
+                  <option value="Koreksi / Pembaruan Profil">Koreksi / Pembaruan Profil</option>
+                  <option value="Pengajuan Rilisan Musik / Karya">Pengajuan Rilisan Musik / Karya</option>
+                  <option value="Akses Press Kit &amp; Foto Resolusi Tinggi">Akses Press Kit &amp; Foto Resolusi Tinggi</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="r-target">Profil / Karya Terkait <span class="req">*</span></label>
+                <input id="r-target" type="text" required placeholder="Nama entitas atau judul rilisan">
+              </div>
+              <div class="field">
+                <label for="r-sender">Nama Pengirim / Peran</label>
+                <input id="r-sender" type="text" placeholder="Misal: Dito (Manajer / Media)">
+              </div>
+              <div class="field">
+                <label for="r-email">Email Kontak <span class="req">*</span></label>
+                <input id="r-email" type="email" required autocomplete="email" placeholder="nama@domain.com">
+              </div>
+              <div class="field field-full">
+                <label for="r-note">Detail Informasi / Link Pendukung (WAV, Sampul, Sumber) <span class="req">*</span></label>
+                <textarea id="r-note" rows="4" required placeholder="Tuliskan detail koreksi, tanggal rilis (minimal 3 minggu sebelum tayang), kredit penulis/produser, atau tautan bukti..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Catat Pengajuan</button>
+              <span class="field-hint">Tercatat sebagai pratinjau lokal. Saat terhubung backend, formulir ini diteruskan ke kurator arsip.</span>
+            </div>
+            <p class="form-feedback" id="rilis-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TENTANG ==================== -->
+    <section id="view-tentang" class="view-section" hidden>
+      <div class="container view-pad">
+        <div class="about-layout">
+          <div>
+            <p class="hero-eyebrow mono">Manifesto &amp; Ruang Lingkup</p>
+            <h2 class="about-headline">Pesisir utara lebih <em class="serif-italic">nyaring</em> dari sekadar jalur transit.</h2>
+            <div class="about-copy">
+              <p>
+                Di antara jalur logistik pantai utara Jawa Tengah — membentang dari perbatasan timur di <strong>Batang</strong>, kota tekstil dan pesisir <strong>Pekalongan</strong>, simpang budaya <strong>Pemalang</strong>, pelabuhan dan literasi <strong>Tegal</strong>, hingga muara barat di <strong>Brebes</strong> — tumbuh ratusan proyek musik, seni rupa, teater, zine, label kecil, dan ruang dengar mandiri yang sering kali luput dari dokumentasi terpusat.
+              </p>
+              <p>
+                <strong>Arsip Pantura</strong> hadir sebagai repositori terbuka yang ringan, mudah dicari, dan saling terhubung. Setiap entitas tidak hanya dicatat sebagai daftar nama, melainkan diikat dalam jejaring ekosistem: musisi terhubung ke panggung yang pernah disinggahi, fotografer ke foto yang diabadikannya, dan rilisan ke linimasa lintas tahun.
+              </p>
+              <p>
+                Seluruh fitur utama — katalog multi-kategori, filter wilayah pesisir, linimasa interaktif, hingga alat bantu pembuatan Press Kit (EPK) dan Siaran Pers — dirancang agar bisa digunakan langsung oleh komunitas tanpa beban teknis yang berat.
+              </p>
+            </div>
+          </div>
+
+          <aside class="about-stats-panel">
+            <h3 class="mono panel-kicker">Sebaran Arsip Saat Ini</h3>
+            <div id="about-city-bars" class="city-bars"></div>
+            <div class="about-meta-note">
+              <p><strong>Prinsip desain:</strong> Ringan (HTML, CSS, JS murni), cepat dibuka di jaringan seluler, tanpa pelacak iklan, dan mendukung navigasi keyboard penuh.</p>
+              <p><strong>Catatan data:</strong> Data contoh dalam purwarupa ini disusun secara ilustratif untuk memperlihatkan struktur kurasi Pantura. Anda dapat menambahkan entri nyata kapan saja melalui tab <button type="button" class="link-inline" data-jump="alat">Kontribusi &amp; Alat →</button></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-text">Arsip Pantura</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-copy">Repositori Kreatif Batang, Pekalongan, Pemalang, Tegal &amp; Brebes</span>
+      </div>
+      <div class="footer-right">
+        <span class="mono">Edisi Arsip 2026</span>
+        <button type="button" class="back-top-btn" id="back-to-top" aria-label="Kembali ke atas">↑ Atas</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== NATIVE PROFILE DETAIL DIALOG ==================== -->
+  <dialog id="profile-dialog" class="profile-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-topbar">
+        <div class="dialog-crumbs mono" id="dialog-crumbs">PNT-01 · Musisi / Band</div>
+        <button type="button" class="dialog-close" id="dialog-close-btn" aria-label="Tutup detail profil">✕</button>
+      </div>
+      <div class="dialog-content" id="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
